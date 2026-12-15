@@ -5,6 +5,7 @@ import {
   ShoppingCart,
   UserRound,
 } from "lucide-react";
+import SearchBar from "./SearchBar";
 
 export default function Header() {
   return (
@@ -23,27 +24,7 @@ export default function Header() {
         </Link>
 
         {/* Search Bar */}
-        <form               // form is necessary to implement filtering logic
-          action="/"
-          method="GET"
-          className="hidden max-w-xl flex-1 md:block"
-        >
-          <div className="flex items-center rounded-xl border border-border bg-background px-4 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
-
-            <Search size={19} className="shrink-0 text-secondary" />
-
-            <input
-              type="search"
-              name="search"
-              placeholder="Search for products..."
-              className="h-11 w-full bg-transparent px-3 text-sm text-foreground outline-none placeholder:text-slate-400"
-            />
-
-            <button type="submit" className="sr-only">
-              Search
-            </button>
-          </div>
-        </form>
+        <SearchBar />
 
         {/* Header Actions */}
         <div className="flex items-center gap-3">

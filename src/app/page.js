@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import ProductGrid from "@/components/products/ProductGrid";
 import ProductFilters from "@/components/products/ProductFilters";
 import products from "@/data/products";
 
 export default function Home() {
+  const searchParams = useSearchParams();
+
+  // search query from uRL
+  const searchQuery = searchParams.get("search") || "";
+
   // Selected filter states
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [priceRange, setPriceRange] = useState("all");
@@ -17,6 +23,12 @@ export default function Home() {
 
   // Filter products
   const filteredProducts = products.filter((product) => {
+    // search filtering
+
+    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchQuery.toLowerCase());
+
     // Category filtering
     const matchesCategory =
       selectedCategory === "All" ||
@@ -35,7 +47,7 @@ export default function Home() {
       matchesPrice = product.price > 5000;
     }
 
-    return matchesCategory && matchesPrice;
+    return matchesCategory && matchesPrice && matchesSearch;
   });
 
   return (
