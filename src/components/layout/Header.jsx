@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ShoppingBag,
@@ -6,8 +8,12 @@ import {
   UserRound,
 } from "lucide-react";
 import SearchBar from "./SearchBar";
+import { useCart } from "@/context/CardContext"
 
 export default function Header() {
+  const { cart } = useCart();
+
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-6">
@@ -38,7 +44,7 @@ export default function Header() {
             <span className="hidden sm:inline">Cart</span>
 
             <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-xs text-white">
-              0
+          {cartCount}
             </span>
           </Link>
 
