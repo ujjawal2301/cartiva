@@ -1,7 +1,7 @@
 //  How one product card will look
 "use client"
 
-import { useCart } from "@/context/CardContext";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({ product }) {
   const {addToCart} = useCart();

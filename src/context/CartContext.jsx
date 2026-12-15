@@ -43,8 +43,29 @@ export function CartProvider({ children }) {
         });
     };
 
+
+    // update product quantity
+    const updateQuantity = (productId, newQuantity) => {
+        if (newQuantity < 1) return;
+
+        setCart((prevCart) =>
+            prevCart.map((item) =>
+                item.id === productId
+                    ? { ...item, quantity: newQuantity }
+                    : item
+            )
+        );
+    };
+
+    // Removal product from cart
+    const removeFromCart = (productId) => {
+        setCart((prevCart) =>
+            prevCart.filter((item) => item.id !== productId)
+        );
+    };
+
     return (
-        <CartContext.Provider value={{ cart, addToCart }}>
+        <CartContext.Provider value={{ cart, addToCart, updateQuantity, removeFromCart }}>
             {children}
         </CartContext.Provider>
     );

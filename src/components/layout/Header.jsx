@@ -8,7 +8,7 @@ import {
   UserRound,
 } from "lucide-react";
 import SearchBar from "./SearchBar";
-import { useCart } from "@/context/CardContext"
+import { useCart } from "@/context/CartContext"
 
 export default function Header() {
   const { cart } = useCart();
