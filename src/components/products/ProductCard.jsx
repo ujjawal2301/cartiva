@@ -2,20 +2,23 @@
 "use client"
 
 import { useCart } from "@/context/CartContext";
+import Link from "next/link";
 
 export default function ProductCard({ product }) {
-  const {addToCart} = useCart();
+  const { addToCart } = useCart();
   return (
     <div className="group overflow-hidden rounded-2xl border border-border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
       {/* Product Image */}
-      <div className="h-56 overflow-hidden bg-slate-100">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      </div>
+      <Link href={`/item/${product.id}`} >
+        <div className="h-56 overflow-hidden bg-slate-100">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        </div>
+      </Link>
 
       {/* Product Details */}
       <div className="p-4">
@@ -25,10 +28,13 @@ export default function ProductCard({ product }) {
           {product.category}
         </p>
 
-        {/* Product Name and Brand */}
-        <h3 className="truncate text-base font-semibold text-foreground">
-          {product.name}
-        </h3>
+        {/* Product Name */}
+        <Link href={`/item/${product.id}`}>
+          <h3 className="truncate text-base font-semibold text-foreground">
+            {product.name}
+          </h3>
+
+        </Link>
 
         <p className="mt-1 text-sm text-slate-400">
           {product.brand}
