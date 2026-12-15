@@ -1,0 +1,57 @@
+//  How one product card will look
+
+export default function ProductCard({ product }) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+      {/* Product Image */}
+      <div className="h-56 overflow-hidden bg-slate-100">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      {/* Product Details */}
+      <div className="p-4">
+
+        {/* Category */}
+        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-secondary">
+          {product.category}
+        </p>
+
+        {/* Product Name and Brand */}
+        <h3 className="truncate text-base font-semibold text-foreground">
+          {product.name}
+        </h3>
+
+        <p className="mt-1 text-sm text-slate-400">
+          {product.brand}
+        </p>
+
+        {/* Rating */}
+        <div className="mt-3 flex items-center gap-1 text-sm">
+          <span className="text-amber-500">★</span>
+          <span className="font-medium text-foreground">
+            {product.rating}
+          </span>
+        </div>
+
+        {/* Price */}
+        <p className="mt-3 text-lg font-bold text-foreground">
+          ₹{product.price.toLocaleString("en-IN")}
+        </p>
+
+        {/* Add to Cart */}
+        <button
+          type="button"
+          className="mt-4 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
+        >
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+  );
+}
