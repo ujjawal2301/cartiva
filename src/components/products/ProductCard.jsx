@@ -1,6 +1,10 @@
 //  How one product card will look
+"use client"
+
+import { useCart } from "@/context/CardContext";
 
 export default function ProductCard({ product }) {
+  const {addToCart} = useCart();
   return (
     <div className="group overflow-hidden rounded-2xl border border-border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
@@ -46,6 +50,7 @@ export default function ProductCard({ product }) {
         {/* Add to Cart */}
         <button
           type="button"
+          onClick={() => addToCart(product)}
           className="mt-4 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
         >
           Add to Cart
