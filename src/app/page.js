@@ -1,25 +1,38 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 
 import ProductGrid from "@/components/products/ProductGrid";
 import ProductFilters from "@/components/products/ProductFilters";
 import products from "@/data/products";
 
 export default function Home() {
+  const router =useRouter();
   const searchParams = useSearchParams();
 
   // search query from uRL
   const searchQuery = searchParams.get("search") || "";
 
-  // Selected filter states
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [priceRange, setPriceRange] = useState("all");
-
   // Get unique categories from product data
+  const selectedCategory = searchParams.get("category") || "All";
+  const priceRange = searchParams.get("price") || "all";
+
   // Our dataset contains multiple products belonging to the same category. Set() removes duplicate categories.
   const categories = [...new Set(products.map((product) => product.category))];
+
+  const updateFilter = (key, value) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if(value === "All" || value === "all"){
+      params.delete(key);
+    } else {
+      params.set(key, value);
+    }
+
+    const queryString = params.toString();
+
+    router.push(queryString ? `/?${queryString}` : "/");
+  };
 
   // Filter products
   const filteredProducts = products.filter((product) => {
@@ -76,9 +89,9 @@ export default function Home() {
         <ProductFilters
           categories={categories}
           selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
+          setSelectedCategory={(value) => updateFilter("category", value)}
           priceRange={priceRange}
-          setPriceRange={setPriceRange}
+          setPriceRange={(value) => updateFilter("price", value)}
         />
 
         {/* Product Listing */}
