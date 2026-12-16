@@ -3,6 +3,7 @@
 
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -12,9 +13,11 @@ export default function ProductCard({ product }) {
       {/* Product Image */}
       <Link href={`/item/${product.id}`} >
         <div className="h-56 overflow-hidden bg-slate-100">
-          <img
+          <Image
             src={product.image}
             alt={product.name}
+            height={96}
+            width={96}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         </div>

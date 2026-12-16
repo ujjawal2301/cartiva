@@ -2,6 +2,7 @@
 
 import { useCart } from "@/context/CartContext";
 import { Trash2 } from "lucide-react";
+import Image from "next/image";
 
 export default function CartItem({ item }) {
     const { updateQuantity, removeFromCart } = useCart();
@@ -9,9 +10,11 @@ export default function CartItem({ item }) {
     return (
         <div className="flex flex-col gap-4 border-b border-border py-6 last:border-0 sm:flex-row sm:items-center sm:gap-5">
             {/* Product Image */}
-            <img
+            <Image
                 src={item.image}
                 alt={item.name}
+                width={96}
+                height={96}
                 className="h-24 w-24 shrink-0 rounded-xl bg-slate-100 object-cover"
             />
 
