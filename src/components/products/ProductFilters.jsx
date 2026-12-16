@@ -10,34 +10,36 @@ export default function ProductFilters({
 
       {/* Category Filters */}
       <div>
-        <h2 className="mb-4 text-lg font-semibold text-foreground">
-          Categories
-        </h2>
+        <h3 className="mb-4 text-lg font-semibold">Categories</h3>
 
         <div className="space-y-3">
-          <button
-            onClick={() => setSelectedCategory("All")}
-            className={`block w-full text-left text-sm transition ${
-              selectedCategory === "All"
-                ? "font-semibold text-primary"
-                : "text-secondary hover:text-primary"
-            }`}
-          >
+          <label className="flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="category"
+              value="All"
+              checked={selectedCategory === "All"}
+              onChange={() => setSelectedCategory("All")}
+              className="accent-blue-600"
+            />
             All Products
-          </button>
+          </label>
 
           {categories.map((category) => (
-            <button
+            <label
               key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`block w-full text-left text-sm transition ${
-                selectedCategory === category
-                  ? "font-semibold text-primary"
-                  : "text-secondary hover:text-primary"
-              }`}
+              className="flex cursor-pointer items-center gap-2 text-sm"
             >
+              <input
+                type="radio"
+                name="category"
+                value={category}
+                checked={selectedCategory === category}
+                onChange={() => setSelectedCategory(category)}
+                className="accent-blue-600"
+              />
               {category}
-            </button>
+            </label>
           ))}
         </div>
       </div>

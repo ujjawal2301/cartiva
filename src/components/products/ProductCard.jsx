@@ -51,6 +51,7 @@ export default function ProductCard({ product }) {
           </span>
         </div>
 
+
         {/* Price */}
         <p className="mt-3 text-lg font-bold text-foreground">
           ₹{product.price.toLocaleString("en-IN")}
@@ -64,7 +65,7 @@ export default function ProductCard({ product }) {
         >
           Add to Cart
         </button>
-
+  
       </div>
     </div>
   );

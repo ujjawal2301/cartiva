@@ -5,9 +5,12 @@ import { useParams, notFound } from "next/navigation";
 import products from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
 
 export default function ProductDetails({ params }) {
-    const { addToCart } = useCart();
+    const { cart, addToCart, updateQuantity } = useCart();
+
 
     // Get dynamic product ID from URL
     const { id } = useParams();
@@ -21,6 +24,13 @@ export default function ProductDetails({ params }) {
     if (!product) {
         notFound();
     }
+
+    // Get product quantity fromn globalcart
+    const cartItem = cart.find(
+        (item) => item.id === product.id
+    );
+
+    const quantity = cartItem ? Number(cartItem.quantity) : 1;
 
     return (
         <div className="mx-auto min-h-[60vh] w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -39,9 +49,11 @@ export default function ProductDetails({ params }) {
 
                 {/* Product Image */}
                 <div className="overflow-hidden rounded-2xl bg-slate-100">
-                    <img
+                    <Image
                         src={product.image}
                         alt={product.name}
+                        height={50}
+                        width={50}
                         className="h-[350px] w-full object-cover md:h-[450px]"
                     />
                 </div>
@@ -77,11 +89,35 @@ export default function ProductDetails({ params }) {
                         {product.description}
                     </p>
 
+                    {/* Quantity Controls */}
+                    <div className="mt-8 flex items-center gap-3">
+                        <button type="button"
+                            onClick={() => updateQuantity(product.id, quantity - 1)}
+                            disabled={!cartItem || quantity <= 1}
+                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-lg transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            -
+                        </button>
+                        <span className="min-w-6 text-center font-medium">{quantity}</span>
+                        <button type="button"
+                            onClick={() => {
+                                if (cartItem) {
+                                    updateQuantity(product.id, quantity + 1);
+                                } else {
+                                    addToCart(product);
+                                }
+                            }}
+                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-lg transition hover:bg-slate-100"
+                        >
+                            +
+                        </button>
+                    </div>
+
                     {/* Add to Cart */}
                     <button
                         type="button"
                         onClick={() => addToCart(product)}
-                        className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary-hover sm:w-auto"
+                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary-hover sm:w-auto"
                     >
                         <ShoppingCart size={19} />
                         Add to Cart
