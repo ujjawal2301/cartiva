@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram} from "react-icons/fa"
 
 export default function Footer() {
   return (
@@ -52,19 +53,19 @@ export default function Footer() {
             <a href="https://github.com" target="_blank" rel="noreferrer"
               aria-label="GitHub"
               className="rounded-lg border border-slate-700 p-2 transition hover:border-primary hover:bg-primary hover:text-white">
-                Github
+                <FaGithub size={24} />
             </a>
 
             <a href="https://linkedin.com" target="_blank" rel="noreferrer"
               aria-label="LinkedIn"
               className="rounded-lg border border-slate-700 p-2 transition hover:border-primary hover:bg-primary hover:text-white">
-              LinkedIn
+              <FaLinkedin size={24} />
             </a>
 
             <a href="https://instagram.com" target="_blank" rel="noreferrer"
               aria-label="Instagram"
               className="rounded-lg border border-slate-700 p-2 transition hover:border-primary hover:bg-primary hover:text-white">
-              Instagram
+              <FaInstagram size={24} />
             </a>
           </div>
         </div>
@@ -73,7 +74,7 @@ export default function Footer() {
       {/* Copyright */}
       <div className="border-t border-slate-800">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-center text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Cartiva. All rights reserved.</p>
+          <p>© 2026 Cartiva. All rights reserved.</p>
           <p>Designed with care for a better shopping experience.</p>
         </div>
       </div>
