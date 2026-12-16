@@ -48,13 +48,13 @@ export default function ProductDetails({ params }) {
             <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-border bg-white p-6 md:grid-cols-2 md:p-10">
 
                 {/* Product Image */}
-                <div className="overflow-hidden rounded-2xl bg-slate-100">
+                <div className="relative h-[400px] w-full overflow-hidden ">
                     <Image
                         src={product.image}
                         alt={product.name}
-                        height={50}
-                        width={50}
-                        className="h-[350px] w-full object-cover md:h-[450px]"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-contain rounded-xl"
                     />
                 </div>
 

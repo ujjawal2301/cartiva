@@ -12,13 +12,13 @@ export default function ProductCard({ product }) {
 
       {/* Product Image */}
       <Link href={`/item/${product.id}`} >
-        <div className="h-56 overflow-hidden bg-slate-100">
+        <div className="relative h-56 overflow-hidden bg-slate-100">
           <Image
             src={product.image}
             alt={product.name}
-            height={96}
-            width={96}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
           />
         </div>
       </Link>
